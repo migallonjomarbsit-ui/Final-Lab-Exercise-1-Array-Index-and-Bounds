@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int list[5] = {10, 20, 30, 40, 50};
+
+    cout << "Accessing only valid indices:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "list[" << i << "] = " << list[i] << endl;
+    }
+
+    // Prevent invalid access
+    int index;
+    cout << "\nEnter index (0-4): ";
+    cin >> index;
+
+    if (index >= 0 && index < 5) {
+        cout << "Value at list[" << index << "] = " << list[index] << endl;
+    } else {
+        cout << "Error: Index out of bounds!" << endl;
+    }
+
+    return 0;
+}
+
+
+1. How can array index errors cause unpredictable results?
+Array index errors can lead to unpredictable behavior because when you access memory outside the valid range, the program might read or overwrite data that isn’t part of the array. This can cause wrong outputs, crashes, or bugs that are hard to find. Sometimes, the program might even run normally but give incorrect results, which makes the error more dangerous.
+
+2. What are good programming practices to prevent them?
+A good practice is to always check the index before using it, making sure it’s within the valid range. Using loops carefully and avoiding “magic numbers” by using constants or variables for array sizes also helps. In more advanced programs, using vectors or bounds-checking functions from the C++ Standard Library is a safer choice since they automatically prevent invalid access.
